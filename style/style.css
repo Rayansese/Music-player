@@ -1,0 +1,15 @@
+:root {
+  /* c=color */
+  --c1: #1DB1B7;
+  --c2: #44D7DD;
+  --c3: #00C2CB;
+  --c4: #A6F3FF;
+  --c5: #446266;
+  /* 1 to 5 color scheme*/
+  --c6: #FFFFFF;
+  --c7: #1E1E1ED9;
+  /* 6 and 7 background*/
+  --c8: #FFFFFFDE;
+  --c9: #446266;
+  /*8 and 9 text*/
+}
