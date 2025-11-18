@@ -1,12 +1,234 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Music Player</title>
-  
-  </head>
-  <body>
-    
-  </body>
+<html lang="en">
+
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musium - Music Player</title>
+  <link rel="stylesheet" href="style/style.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1 class="logo">Musium</h1>
+        <button class="menu-toggle">
+          <img src="icons/svg/interface/hamburger-menu.svg" alt="Menu">
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="home">
+          <img src="icons/svg/interface/home-3.svg" alt="Home">
+          <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" data-page="library">
+          <img src="icons/svg/music/instrument-playlist.svg" alt="Library">
+          <span>My Library</span>
+        </a>
+        <a href="#" class="nav-item" data-page="playlists">
+          <img src="icons/svg/music/music-note-2.svg" alt="Playlists">
+          <span>Playlists</span>
+        </a>
+        <a href="#" class="nav-item" data-page="search">
+          <img src="icons/svg/interface/search.svg" alt="Search">
+          <span>Search</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-playlists">
+        <div class="playlist-header">
+          <h3>Playlists</h3>
+          <button class="btn-add-playlist">
+            <img src="icons/svg/interface/add-lg.svg" alt="Add">
+          </button>
+        </div>
+        <ul class="playlist-list" id="playlist-list">
+          <!-- Playlists will be dynamically added here -->
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="main-header">
+        <div class="header-left">
+          <button class="btn-back">
+            <img src="icons/svg/arrow/left-md.svg" alt="Back">
+          </button>
+          <button class="btn-forward">
+            <img src="icons/svg/arrow/left-md.svg" alt="Forward" style="transform: rotate(180deg);">
+          </button>
+        </div>
+
+        <div class="header-center">
+          <div class="search-bar">
+            <img src="icons/svg/interface/search.svg" alt="Search">
+            <input type="text" placeholder="Search for songs, artists, albums..." id="search-input">
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="btn-add-music" id="btn-add-music" title="Add Music">
+            <img src="icons/svg/interface/add-lg.svg" alt="Add Music">
+          </button>
+          <input type="file" id="music-file-input" accept="audio/*" multiple style="display: none;">
+          <button class="btn-notification">
+            <img src="icons/svg/interface/notification-on.svg" alt="Notifications">
+          </button>
+          <button class="btn-settings">
+            <img src="icons/svg/interface/settings-ui.svg" alt="Settings">
+          </button>
+          <button class="btn-profile">
+            <div class="profile-avatar">U</div>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Pages -->
+      <div class="content-pages">
+        <!-- Home Page -->
+        <section class="page active" id="page-home">
+          <div class="page-header">
+            <h2>Recently Played</h2>
+            <button class="btn-see-all">See All</button>
+          </div>
+
+          <div class="songs-grid" id="songs-grid">
+            <!-- Songs will be dynamically added here -->
+          </div>
+
+          <div class="page-header">
+            <h2>Popular Albums</h2>
+          </div>
+
+          <div class="albums-grid" id="albums-grid">
+            <!-- Albums will be dynamically added here -->
+          </div>
+        </section>
+
+        <!-- Library Page -->
+        <section class="page" id="page-library">
+          <div class="library-header">
+            <h2>My Library</h2>
+            <div class="library-filters">
+              <button class="filter-btn active">All</button>
+              <button class="filter-btn">Artists</button>
+              <button class="filter-btn">Albums</button>
+              <button class="filter-btn">Songs</button>
+            </div>
+          </div>
+          <div class="library-content" id="library-content">
+            <!-- Library content will be dynamically added here -->
+          </div>
+        </section>
+
+        <!-- Playlists Page -->
+        <section class="page" id="page-playlists">
+          <div class="page-header">
+            <h2>My Playlists</h2>
+            <button class="btn-create-playlist">
+              <img src="icons/svg/interface/add-lg.svg" alt="Add">
+              Create Playlist
+            </button>
+          </div>
+          <div class="playlists-grid" id="playlists-grid">
+            <!-- Playlists will be dynamically added here -->
+          </div>
+        </section>
+
+        <!-- Search Page -->
+        <section class="page" id="page-search">
+          <div class="search-results" id="search-results">
+            <div class="search-placeholder">
+              <img src="icons/svg/interface/search.svg" alt="Search">
+              <p>Search for your favorite music</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Music Player Bar (Fixed at bottom) -->
+    <div class="player-bar">
+      <div class="player-left">
+        <div class="current-song-art">
+          <img src="" alt="Album Art" id="current-art" style="display: none;">
+          <div class="art-placeholder" id="art-placeholder">
+            <img src="icons/svg/disc.svg" alt="Music">
+          </div>
+        </div>
+        <div class="current-song-info">
+          <h4 class="song-title" id="current-title">No song selected</h4>
+          <p class="song-artist" id="current-artist">Select a song to play</p>
+        </div>
+        <button class="btn-like" id="btn-like">
+          <img src="icons/svg/interface/love.svg" alt="Like">
+        </button>
+      </div>
+
+      <div class="player-center">
+        <div class="player-controls">
+          <button class="btn-shuffle" id="btn-shuffle" title="Shuffle">
+            <img src="icons/svg/interface/reload-ui.svg" alt="Shuffle">
+          </button>
+          <button class="btn-prev" id="btn-prev" title="Previous">
+            <img src="icons/svg/arrow/left-sm.svg" alt="Previous">
+          </button>
+          <button class="btn-play-pause" id="btn-play-pause" title="Play">
+            <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+              <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" />
+            </svg>
+          </button>
+          <button class="btn-next" id="btn-next" title="Next">
+            <img src="icons/svg/arrow/left-sm.svg" alt="Next" style="transform: rotate(180deg);">
+          </button>
+          <button class="btn-repeat" id="btn-repeat" title="Repeat">
+            <img src="icons/svg/interface/loop.svg" alt="Repeat">
+          </button>
+        </div>
+
+        <div class="progress-container">
+          <span class="time-current" id="time-current">0:00</span>
+          <div class="progress-bar-wrapper">
+            <div class="progress-bar" id="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+              <div class="progress-handle" id="progress-handle"></div>
+            </div>
+          </div>
+          <span class="time-total" id="time-total">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <button class="btn-queue" id="btn-queue" title="Queue">
+          <img src="icons/svg/music/instrument-playlist.svg" alt="Queue">
+        </button>
+        <div class="volume-control">
+          <button class="btn-volume" id="btn-volume" title="Volume">
+            <svg class="volume-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+            </svg>
+          </button>
+          <div class="volume-slider-wrapper">
+            <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="50">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="audio-player" preload="metadata"></audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
 </html>
