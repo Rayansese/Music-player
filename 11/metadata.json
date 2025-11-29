@@ -1,0 +1,5 @@
+{
+  "name": "Ray Play",
+  "description": "A modern, offline-first music player that plays your local audio files directly in the browser.",
+  "requestFramePermissions": []
+}

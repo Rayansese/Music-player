@@ -1,0 +1,58 @@
+:root {
+    /* User Provided Palette */
+    --c1: #1DB1B7;
+    /* Teal Primary */
+    --c2: #44D7DD;
+    /* Lighter Teal */
+    --c3: #00C2CB;
+    /* Cyan */
+    --c4: #A6F3FF;
+    /* Pale Cyan */
+    --c5: #446266;
+    /* Dark Teal Grey */
+
+    --c6: #FFFFFF;
+    /* White */
+    --c7: #1E1E1ED9;
+    /* Dark Background (Opacity) */
+
+    --c8: #FFFFFFDE;
+    /* Text High Emphasis */
+    --c9: #446266;
+    /* Text Low Emphasis */
+
+    /* Lark Player Specifics */
+    --bg-main: #000000;
+    /* Pitch black background like screenshot */
+    --bg-surface: #1C1C1C;
+
+    --primary: var(--c1);
+    --primary-gradient: linear-gradient(90deg, var(--c1) 0%, var(--c3) 100%);
+
+    --text-main: #FFFFFF;
+    --text-secondary: #B0B0B0;
+
+    /* Dimensions */
+    --header-height: 110px;
+    /* Taller header for Title + Tabs */
+    --player-height: 70px;
+    --nav-height: 60px;
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+
+    /* Z-Index */
+    --z-nav: 100;
+    --z-fab: 150;
+    --z-player: 200;
+    --z-modal: 300;
+}

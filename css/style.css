@@ -1,0 +1,108 @@
+:root {
+  /* Color Palette Definition */
+  --c1: #1DB1B7; /* Primary Teal */
+  --c2: #44D7DD; /* Light Teal */
+  --c3: #00C2CB; /* Darker Teal */
+  --c4: #A6F3FF; /* Pale Cyan */
+  --c5: #446266; /* Deep Teal Grey */
+  --c6: #FFFFFF; /* White */
+  --c7: #1E1E1ED9; /* Main Dark Background (RGBA) */
+  --c8: #FFFFFFDE; /* Text Main (RGBA) */
+  --c9: #446266; /* Text Secondary */
+}
+
+/* Global Resets */
+body {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth easing for player transition */
+.ease-out-expo {
+    transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Custom Scrollbar for Library */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 2px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--c5);
+}
+
+/* Range Slider Customization */
+input[type=range] {
+    -webkit-appearance: none;
+    background: transparent;
+}
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 0;
+    width: 0;
+    /* Thumb is handled by custom div in HTML for animation, this is invisible touch target */
+}
+
+/* Active state for Loop/Shuffle */
+.active-control {
+    color: var(--c2) !important;
+    text-shadow: 0 0 10px var(--c1);
+}
+.active-control-dot::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: var(--c2);
+    box-shadow: 0 0 5px var(--c2);
+}
+
+/* Equalizer Animation */
+.playing-indicator {
+    display: flex;
+    align-items: flex-end;
+    height: 14px;
+    gap: 3px;
+}
+.playing-indicator div {
+    width: 3px;
+    background-color: var(--c2);
+    border-radius: 2px;
+    animation: sound 0.5s linear infinite alternate;
+    box-shadow: 0 0 5px var(--c1);
+}
+.playing-indicator div:nth-child(1) { animation-duration: 0.4s; height: 60%; }
+.playing-indicator div:nth-child(2) { animation-duration: 0.55s; height: 100%; }
+.playing-indicator div:nth-child(3) { animation-duration: 0.45s; height: 80%; }
+.playing-indicator div:nth-child(4) { animation-duration: 0.3s; height: 50%; }
+
+@keyframes sound {
+    0% { height: 20%; opacity: 0.5; }
+    100% { height: 100%; opacity: 1; }
+}
+
+/* Playlist Item Hover Effect */
+.playlist-item {
+    position: relative;
+    overflow: hidden;
+}
+.playlist-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+}
+.playlist-item:hover::before {
+    transform: translateX(100%);
+}
